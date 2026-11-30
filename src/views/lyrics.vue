@@ -693,6 +693,8 @@ export default {
   background: var(--color-body-bg);
   display: flex;
   clip: rect(auto, auto, auto, auto);
+  /* 关键：裁掉 140vw 模糊背景层的溢出，避免它把整个文档撑出滚动条 */
+  overflow: hidden;
 }
 
 .lyrics-background {
@@ -711,6 +713,7 @@ export default {
   position: absolute;
   height: 100vh;
   width: 100vw;
+  overflow: hidden;
   .top-right,
   .bottom-left {
     z-index: 0;

@@ -88,7 +88,9 @@ body {
 }
 
 html {
-  overflow-y: var(--html-overflow-y);
+  /* 本应用所有滚动都发生在 main 内部；文档层固定不滚动，
+     避免任何子元素溢出时冒出原生滚动条、挤压布局造成"页面被缩小" */
+  overflow: hidden;
   min-width: 768px;
   overscroll-behavior: none;
 }

@@ -84,7 +84,12 @@ export default {
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  /* clip 不创建滚动容器，内部再大的内容也不会被计入祖先的可滚动溢出 */
+  overflow: clip;
+  contain: paint;
+  overflow-anchor: none;
   z-index: 1;
+  isolation: isolate;
 }
 
 img {
@@ -92,9 +97,14 @@ img {
   top: 0;
   left: 0;
   width: 100%;
+  /* 固定盒高并裁剪，避免图片按原始长宽比撑出远超卡片的尺寸 */
+  height: 200%;
+  object-fit: cover;
   animation: move 38s infinite;
   animation-direction: alternate;
   z-index: -1;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .container {

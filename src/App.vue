@@ -131,6 +131,8 @@ main {
   padding: 64px 10vw 96px 10vw;
   box-sizing: border-box;
   scrollbar-width: none; // firefox
+  /* 关闭滚动锚定，避免子元素重绘/尺寸抖动把 main 的滚动位置顶偏 */
+  overflow-anchor: none;
 }
 
 @media (max-width: 1336px) {
