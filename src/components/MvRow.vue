@@ -20,7 +20,14 @@
         <div class="title">
           <router-link :to="'/mv/' + getID(mv)">{{ getTitle(mv) }}</router-link>
         </div>
-        <div class="artist" v-html="getSubtitle(mv)"></div>
+        <div class="artist">
+          <router-link
+            v-if="subtitle === 'artist' && getArtistID(mv) != null"
+            :to="`/artist/${getArtistID(mv)}`"
+            >{{ getArtistName(mv) }}</router-link
+          >
+          <template v-else>{{ getSubtitle(mv) }}</template>
+        </div>
       </div>
     </div>
   </div>
@@ -62,18 +69,22 @@ export default {
       if (mv.name !== undefined) return mv.name;
       if (mv.title !== undefined) return mv.title;
     },
+    // 歌手信息只取数据，由模板里的 router-link 渲染，不拼 HTML
+    getArtistName(mv) {
+      if (mv.artistName !== undefined) return mv.artistName;
+      if (Array.isArray(mv.creator) && mv.creator.length > 0)
+        return mv.creator[0].userName;
+      return 'null';
+    },
+    getArtistID(mv) {
+      if (mv.artistName !== undefined) return mv.artistId;
+      if (Array.isArray(mv.creator) && mv.creator.length > 0)
+        return mv.creator[0].userId;
+      return 0;
+    },
     getSubtitle(mv) {
       if (this.subtitle === 'artist') {
-        let artistName = 'null';
-        let artistID = 0;
-        if (mv.artistName !== undefined) {
-          artistName = mv.artistName;
-          artistID = mv.artistId;
-        } else if (mv.creator !== undefined) {
-          artistName = mv.creator[0].userName;
-          artistID = mv.creator[0].userId;
-        }
-        return `<a href="/artist/${artistID}">${artistName}</a>`;
+        return this.getArtistName(mv);
       } else if (this.subtitle === 'publishTime') {
         return mv.publishTime;
       }

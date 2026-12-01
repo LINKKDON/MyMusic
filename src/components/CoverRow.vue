@@ -30,7 +30,12 @@
           <router-link :to="getTitleLink(item)">{{ item.name }}</router-link>
         </div>
         <div v-if="type !== 'artist' && subText !== 'none'" class="info">
-          <span v-html="getSubText(item)"></span>
+          <router-link
+            v-if="subText === 'artist' && getSubArtist(item) != null"
+            :to="`/artist/${getSubArtist(item).id}`"
+            >{{ getSubArtist(item).name }}</router-link
+          >
+          <span v-else>{{ getSubText(item) }}</span>
         </div>
       </div>
     </div>
@@ -74,10 +79,8 @@ export default {
       if (this.subText === 'releaseYear')
         return new Date(item.publishTime).getFullYear();
       if (this.subText === 'artist') {
-        if (item.artist !== undefined)
-          return `<a href="/artist/${item.artist.id}">${item.artist.name}</a>`;
-        if (item.artists !== undefined)
-          return `<a href="/artist/${item.artists[0].id}">${item.artists[0].name}</a>`;
+        const artist = this.getSubArtist(item);
+        return artist ? artist.name : '';
       }
       if (this.subText === 'albumType+releaseYear') {
         let albumType = item.type;
@@ -91,6 +94,13 @@ export default {
         return `${albumType} · ${new Date(item.publishTime).getFullYear()}`;
       }
       if (this.subText === 'appleMusic') return 'by Apple Music';
+    },
+    // 歌手字段走 router-link 渲染，这里只取数据，绝不拼 HTML
+    getSubArtist(item) {
+      if (item.artist) return item.artist;
+      if (Array.isArray(item.artists) && item.artists.length > 0)
+        return item.artists[0];
+      return null;
     },
     isPrivacy(item) {
       return this.type === 'playlist' && item.privacy === 10;
